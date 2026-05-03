@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saumya Sah — Cloud Platform Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg2: #111111;
+  --bg3: #1a1a1a;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #f0ede8;
+  --muted: #8a8680;
+  --accent: #c8f076;
+  --accent2: #76c8f0;
+  --accent3: #f0c876;
+  --mono: 'DM Mono', monospace;
+  --serif: 'Fraunces', serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(12px);
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-badge {
+  font-size: 11px;
+  padding: 4px 12px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 2px;
+  letter-spacing: 0.06em;
+}
+.nav-badge::before { content: '● '; font-size: 8px; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 120px 48px 80px;
+  gap: 48px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(200,240,118,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-left { max-width: 560px; }
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.hero-eyebrow-line {
+  width: 32px; height: 1px;
+  background: var(--accent);
+}
+.hero-eyebrow-text {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.hero-name {
+  font-family: var(--serif);
+  font-size: clamp(52px, 6vw, 80px);
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+.hero-name em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 300;
+  color: var(--muted);
+  margin-bottom: 32px;
+  letter-spacing: -0.01em;
+}
+.hero-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 440px;
+  margin-bottom: 40px;
+  border-left: 2px solid var(--border2);
+  padding-left: 20px;
+}
+.hero-desc strong { color: var(--text); font-weight: 500; }
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--accent);
+  color: #0a0a0a;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-secondary:hover { border-color: var(--accent2); color: var(--accent2); }
+
+/* HERO RIGHT — STATS */
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.stat-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color 0.2s;
+}
+.stat-card:hover { border-color: var(--border2); }
+.stat-num {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+.stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.stat-icon { font-size: 24px; opacity: 0.4; }
+.award-card {
+  background: linear-gradient(135deg, rgba(200,240,118,0.06), transparent);
+  border: 1px solid rgba(200,240,118,0.2);
+  border-radius: 4px;
+  padding: 20px 24px;
+}
+.award-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.award-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  background: rgba(200,240,118,0.12);
+  color: var(--accent);
+  border-radius: 2px;
+  letter-spacing: 0.06em;
+}
+.award-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.award-desc { font-size: 12px; color: var(--muted); }
+
+/* SECTION BASE */
+section { padding: 96px 48px; border-top: 1px solid var(--border); }
+.section-header { display: flex; align-items: baseline; gap: 20px; margin-bottom: 56px; }
+.section-num { font-size: 11px; color: var(--accent); letter-spacing: 0.1em; }
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+/* STACK SECTION */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.stack-item {
+  background: var(--bg);
+  padding: 24px 20px;
+  transition: background 0.2s;
+}
+.stack-item:hover { background: var(--bg2); }
+.stack-category {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.stack-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.stack-tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--muted);
+  transition: color 0.2s, border-color 0.2s;
+}
+.stack-tag:hover { color: var(--text); border-color: var(--border2); }
+
+/* EXPERIENCE */
+.exp-list { display: flex; flex-direction: column; gap: 0; }
+.exp-item {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 40px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--border);
+}
+.exp-item:first-child { padding-top: 0; }
+.exp-meta { padding-top: 4px; }
+.exp-period { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 8px; }
+.exp-company {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.exp-loc { font-size: 11px; color: var(--muted); }
+.exp-role {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--text);
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.exp-bullets li {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  padding-left: 16px;
+  position: relative;
+}
+.exp-bullets li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 11px;
+  top: 2px;
+}
+.exp-bullets li strong { color: var(--text); font-weight: 500; }
+
+/* HIGHLIGHTS */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.highlight-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px 24px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.highlight-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.highlight-num {
+  font-family: var(--serif);
+  font-size: 42px;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  margin-bottom: 6px;
+}
+.highlight-label { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.c-green { color: var(--accent); }
+.c-blue { color: var(--accent2); }
+.c-amber { color: var(--accent3); }
+
+/* CERTS */
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.cert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.cert-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.cert-dot.blue { background: var(--accent2); }
+.cert-dot.amber { background: var(--accent3); }
+.cert-name { font-size: 12px; color: var(--text); line-height: 1.5; }
+.cert-issuer { font-size: 11px; color: var(--muted); }
+
+/* PROJECTS */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+.project-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s, background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.project-card:hover { border-color: var(--border2); transform: translateY(-2px); background: #161616; }
+.project-card:hover::before { transform: scaleX(1); }
+.project-num { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.project-title { font-family: var(--serif); font-size: 17px; font-weight: 400; color: var(--text); margin-bottom: 8px; line-height: 1.3; letter-spacing: -0.01em; }
+.project-oneliner { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; }
+.project-tag { font-size: 10px; padding: 2px 7px; background: var(--bg3); border: 1px solid var(--border); border-radius: 2px; color: var(--muted); }
+.project-arrow { font-size: 11px; color: var(--accent); letter-spacing: 0.06em; display: flex; align-items: center; gap: 6px; }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  max-width: 680px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 40px;
+  position: relative;
+  transform: translateY(20px);
+  transition: transform 0.25s ease;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-close {
+  position: absolute;
+  top: 16px; right: 20px;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+  width: 32px; height: 32px;
+  border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.2s, color 0.2s;
+}
+.modal-close:hover { border-color: var(--border2); color: var(--text); }
+.modal-num { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.modal-title { font-family: var(--serif); font-size: clamp(22px, 3vw, 30px); font-weight: 300; color: var(--text); margin-bottom: 20px; line-height: 1.2; letter-spacing: -0.02em; }
+.modal-divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+.modal-desc { font-size: 13px; color: var(--muted); line-height: 1.85; margin-bottom: 20px; }
+.modal-desc strong { color: var(--text); font-weight: 500; }
+.modal-stack-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.modal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+.modal-tag { font-size: 11px; padding: 3px 9px; background: var(--bg3); border: 1px solid var(--border); border-radius: 2px; color: var(--muted); }
+.modal-outcome { font-size: 12px; color: var(--accent); background: rgba(200,240,118,0.06); border: 1px solid rgba(200,240,118,0.15); border-radius: 3px; padding: 12px 14px; margin-bottom: 24px; line-height: 1.6; }
+.modal-actions { display: flex; gap: 12px; }
+.btn-github {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px;
+  background: var(--text);
+  color: var(--bg);
+  text-decoration: none;
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  border-radius: 2px;
+  transition: opacity 0.2s;
+}
+.btn-github:hover { opacity: 0.85; }
+
+/* CONTACT */
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.contact-tagline {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+.contact-tagline em { font-style: italic; color: var(--accent); }
+.contact-sub { font-size: 13px; color: var(--muted); line-height: 1.8; margin-bottom: 36px; }
+.contact-links { display: flex; flex-direction: column; gap: 16px; }
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  padding: 16px 20px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: border-color 0.2s;
+}
+.contact-link:hover { border-color: var(--accent); }
+.contact-link-icon { font-size: 16px; }
+.contact-link-label { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+.contact-link-value { font-size: 13px; color: var(--text); }
+
+/* FOOTER */
+footer {
+  padding: 32px 48px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-copy { font-size: 12px; color: var(--muted); }
+.footer-built { font-size: 12px; color: var(--muted); }
+.footer-built span { color: var(--accent); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-left > * {
+  animation: fadeUp 0.6s ease forwards;
+  opacity: 0;
+}
+.hero-eyebrow { animation-delay: 0.1s; }
+.hero-name { animation-delay: 0.2s; }
+.hero-title { animation-delay: 0.3s; }
+.hero-desc { animation-delay: 0.4s; }
+.hero-actions { animation-delay: 0.5s; }
+.hero-right {
+  animation: fadeUp 0.6s ease 0.4s forwards;
+  opacity: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+  .hero-right { display: none; }
+  section { padding: 64px 24px; }
+  .exp-item { grid-template-columns: 1fr; gap: 16px; }
+  .highlights-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+  footer { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Saumya <em><span>Sah</span></em></a>
+  <div class="nav-links">
+    <a href="#stack">Stack</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-badge">Open to Work</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="border-top:none; padding-top: 120px;">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Cloud Platform · DevOps · SRE</span>
+    </div>
+    <h1 class="hero-name">Saumya<br><em>Sah.</em></h1>
+    <p class="hero-title">Cloud Platform Engineer<br>@ Tata Communications</p>
+    <p class="hero-desc">
+      I build the infrastructure that lets engineering teams <strong>ship faster, sleep better, and scale with confidence</strong> — from bare-metal private cloud to managed services on AWS and Azure.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get in touch ↗</a>
+      <a href="https://www.linkedin.com/in/saumya-sah" target="_blank" class="btn-secondary">LinkedIn ↗</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-card">
+      <div>
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years in production infrastructure</div>
+      </div>
+      <div class="stat-icon">⚙</div>
+    </div>
+    <div class="stat-card">
+      <div>
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Servers & VMs automated</div>
+      </div>
+      <div class="stat-icon">▦</div>
+    </div>
+    <div class="stat-card">
+      <div>
+        <div class="stat-num">50 TB</div>
+        <div class="stat-label">Storage migrated from DataCore → MinIO</div>
+      </div>
+      <div class="stat-icon">◈</div>
+    </div>
+    <div class="award-card">
+      <div class="award-top">
+        <span class="award-badge">TOP 2%</span>
+        <span class="award-title">Bravo Award</span>
+      </div>
+      <div class="award-desc">Recognised team-wide at Tata Communications for high-impact platform infrastructure delivery within the first year.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Core Stack</h2>
+  </div>
+  <div class="stack-grid">
+    <div class="stack-item">
+      <div class="stack-category">Orchestration</div>
+      <div class="stack-tags">
+        <span class="stack-tag">Kubernetes</span>
+        <span class="stack-tag">Docker</span>
+        <span class="stack-tag">Helm</span>
+      </div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-category">Infrastructure as Code</div>
+      <div class="stack-tags">
+        <span class="stack-tag">Terraform</span>
+        <span class="stack-tag">Ansible</span>
+      </div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-category">Cloud</div>
+      <div class="stack-tags">
+        <span class="stack-tag">AWS</span>
+        <span class="stack-tag">Azure</span>
+        <span class="stack-tag">OpenStack</span>
+        <span class="stack-tag">VMware</span>
+        <span class="stack-tag">Multi-cloud</span>
+        <span class="stack-tag">Private Cloud</span>
+      </div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-category">CI/CD</div>
+      <div class="stack-tags">
+        <span class="stack-tag">GitHub Actions</span>
+        <span class="stack-tag">Jenkins</span>
+        <span class="stack-tag">ArgoCD</span>
+        <span class="stack-tag">BitBucket</span>
+        <span class="stack-tag">Sonar</span>
+      </div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-category">Cloud Security</div>
+      <div class="stack-tags">
+        <span class="stack-tag">HashiCorp Vault</span>
+        <span class="stack-tag">OpenBao</span>
+        <span class="stack-tag">IAM</span>
+        <span class="stack-tag">Azure AD</span>
+        <span class="stack-tag">CrowdStrike</span>
+      </div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-category">Observability</div>
+      <div class="stack-tags">
+        <span class="stack-tag">Prometheus</span>
+        <span class="stack-tag">Grafana</span>
+        <span class="stack-tag">Thanos</span>
+        <span class="stack-tag">ELK</span>
+      </div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-category">Storage</div>
+      <div class="stack-tags">
+        <span class="stack-tag">MinIO</span>
+        <span class="stack-tag">NetApp</span>
+        <span class="stack-tag">DataCore</span>
+        <span class="stack-tag">RustFS</span>
+      </div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-category">Foundation</div>
+      <div class="stack-tags">
+        <span class="stack-tag">Linux</span>
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">Bash</span>
+        <span class="stack-tag">Networking</span>
+        <span class="stack-tag">GoLang</span>
+      </div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-category">AWS Services</div>
+      <div class="stack-tags">
+        <span class="stack-tag">IAM</span>
+        <span class="stack-tag">EC2</span>
+        <span class="stack-tag">S3</span>
+        <span class="stack-tag">Lambda</span>
+        <span class="stack-tag">CloudFormation</span>
+        <span class="stack-tag">RDS</span>
+        <span class="stack-tag">CloudWatch</span>
+        <span class="stack-tag">VPC</span>
+        <span class="stack-tag">AWS KMS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section style="border-top: 1px solid var(--border); padding: 64px 48px;">
+  <div class="highlights-grid">
+    <div class="highlight-card">
+      <div class="highlight-num c-green">15%</div>
+      <div class="highlight-label">Infrastructure cost reduction via Kubernetes workload consolidation</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-num c-blue">20%</div>
+      <div class="highlight-label">Deployment time cut with GitHub Actions + Terraform CI/CD pipeline</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-num c-amber">50 TB</div>
+      <div class="highlight-label">Storage reclaimed by replacing DataCore with production MinIO cluster</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL OVERLAY -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div class="modal-num" id="mNum"></div>
+    <div class="modal-title" id="mTitle"></div>
+    <hr class="modal-divider">
+    <div class="modal-desc" id="mDesc"></div>
+    <div class="modal-stack-label">Tech Stack</div>
+    <div class="modal-tags" id="mTags"></div>
+    <div class="modal-outcome" id="mOutcome"></div>
+    <div class="modal-actions" id="mActions"></div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Jul 2024 — Present</div>
+        <div class="exp-company">Tata Communications</div>
+        <div class="exp-loc">Chennai, India</div>
+      </div>
+      <div>
+        <div class="exp-role">Cloud Platform Engineer</div>
+        <ul class="exp-bullets">
+          <li><strong>Bravo Award (Top 2%)</strong> — recognised team-wide for high-impact platform delivery in year one.</li>
+          <li>Led <strong>org-wide Kubernetes adoption</strong> across 3 clusters, reducing infrastructure costs by <strong>20%</strong> through workload consolidation and compute right-sizing.</li>
+          <li>Architected a <strong>production-grade private cloud</strong> using OpenStack on Kubernetes with NetApp storage — enabling self-service VM provisioning for engineering teams.</li>
+          <li>Shipped an <strong>end-to-end CI/CD pipeline</strong> with GitHub Actions and Terraform, cutting deployment time by <strong>20%</strong> and eliminating environment drift.</li>
+          <li>Automated provisioning of <strong>100+ servers and VMs</strong> with Terraform, Ansible, and Python scripting.</li>
+          <li>Built a <strong>centralised Encryption-as-a-Service platform</strong> using HashiCorp Vault (OpenBao) — dynamic credential rotation and zero-standing-privileges across AWS, Azure, and private cloud.</li>
+          <li>Deployed <strong>production-grade MinIO</strong> (S3-compatible), reclaiming <strong>50 TB</strong> of stranded DataCore capacity.</li>
+          <li>Built <strong>HA observability stack</strong> with Prometheus, Thanos, and Grafana — automating metric lifecycle management with Python, reducing alert noise by ~15%.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Apr 2024 — Jul 2024</div>
+        <div class="exp-company">Cleantech Solar</div>
+        <div class="exp-loc">Mumbai, India</div>
+      </div>
+      <div>
+        <div class="exp-role">IT Security Intern</div>
+        <ul class="exp-bullets">
+          <li>Designed and implemented <strong>Azure AD identity protection policies</strong> to harden the organisation's security posture.</li>
+          <li>Deployed <strong>Sophos and Bitdefender</strong> for real-time threat detection, reducing potential attack surface.</li>
+          <li>Automated the <strong>HR employee onboarding process</strong> and built an IT support ticketing system with a chatbot.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Jun 2023</div>
+        <div class="exp-company">Mazagon Dock Ltd</div>
+        <div class="exp-loc">Mumbai, India</div>
+      </div>
+      <div>
+        <div class="exp-role">Network Intern</div>
+        <ul class="exp-bullets">
+          <li>Hands-on with <strong>Cisco switch configuration</strong>, VLAN setup, and port management in a live naval engineering environment.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Projects</h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card" onclick="openModal(0)">
+      <div class="project-num">Project 01</div>
+      <div class="project-title">Kubernetes Guard</div>
+      <div class="project-oneliner">Policy-as-code security framework on AWS EKS — enforcing compliance, blocking misconfigs, and shifting security left into CI/CD.</div>
+      <div class="project-tags">
+        <span class="project-tag">Kubernetes</span>
+        <span class="project-tag">AWS EKS</span>
+        <span class="project-tag">OPA Gatekeeper</span>
+        <span class="project-tag">GitHub Actions</span>
+        <span class="project-tag">Prometheus</span>
+      </div>
+      <div class="project-arrow">View project →</div>
+    </div>
+
+    <div class="project-card" onclick="openModal(1)">
+      <div class="project-num">Project 02</div>
+      <div class="project-title">FastAPI CI/CD on Azure AKS</div>
+      <div class="project-oneliner">Secure end-to-end deployment pipeline for FastAPI on Azure AKS — automated build, Trivy vulnerability scanning, and Helm-based release.</div>
+      <div class="project-tags">
+        <span class="project-tag">FastAPI</span>
+        <span class="project-tag">Azure AKS</span>
+        <span class="project-tag">Docker</span>
+        <span class="project-tag">Trivy</span>
+        <span class="project-tag">Helm</span>
+      </div>
+      <div class="project-arrow">View project →</div>
+    </div>
+
+    <div class="project-card" onclick="openModal(2)">
+      <div class="project-num">Project 03</div>
+      <div class="project-title">Real-Time Fraud Detection (AWS)</div>
+      <div class="project-oneliner">Streaming fraud detection pipeline on AWS using Kinesis and Lambda for low-latency ML scoring, backed by S3 and Redshift for analytics.</div>
+      <div class="project-tags">
+        <span class="project-tag">AWS Kinesis</span>
+        <span class="project-tag">Lambda</span>
+        <span class="project-tag">Redshift</span>
+        <span class="project-tag">Python</span>
+        <span class="project-tag">ML</span>
+      </div>
+      <div class="project-arrow">View project →</div>
+    </div>
+
+    <div class="project-card" onclick="openModal(3)">
+      <div class="project-num">Project 04</div>
+      <div class="project-title">AKS Observability Stack</div>
+      <div class="project-oneliner">Full-stack observability on Azure AKS with Terraform — metrics, logs, and traces unified via Prometheus, Loki, Grafana, and Jaeger.</div>
+      <div class="project-tags">
+        <span class="project-tag">Terraform</span>
+        <span class="project-tag">Azure AKS</span>
+        <span class="project-tag">Prometheus</span>
+        <span class="project-tag">Loki</span>
+        <span class="project-tag">Jaeger</span>
+      </div>
+      <div class="project-arrow">View project →</div>
+    </div>
+
+    <div class="project-card" onclick="openModal(4)">
+      <div class="project-num">Project 05</div>
+      <div class="project-title">Kubernetes Microservices on AKS</div>
+      <div class="project-oneliner">Production-ready AKS microservices platform provisioned entirely with Terraform and Helm — reproducible, scalable, zero manual setup.</div>
+      <div class="project-tags">
+        <span class="project-tag">Terraform</span>
+        <span class="project-tag">Azure AKS</span>
+        <span class="project-tag">Kubernetes</span>
+        <span class="project-tag">Helm</span>
+      </div>
+      <div class="project-arrow">View project →</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Certifications</h2>
+  </div>
+  <div class="certs-grid">
+    <a class="cert-item" href="https://www.linkedin.com/in/saumya-sah/details/certifications/" target="_blank" style="text-decoration:none; cursor:pointer; transition: border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent3)'" onmouseout="this.style.borderColor=''">
+      <div class="cert-dot amber"></div>
+      <div>
+        <div class="cert-name">AWS Certified Cloud Practitioner</div>
+        <div class="cert-issuer">Amazon Web Services (AWS) · View ↗</div>
+      </div>
+    </a>
+    <a class="cert-item" href="https://www.linkedin.com/in/saumya-sah/details/certifications/" target="_blank" style="text-decoration:none; cursor:pointer; transition: border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor=''">
+      <div class="cert-dot"></div>
+      <div>
+        <div class="cert-name">Red Hat Certified System Administrator</div>
+        <div class="cert-issuer">RHCSA · Red Hat · View ↗</div>
+      </div>
+    </a>
+    <a class="cert-item" href="https://www.linkedin.com/in/saumya-sah/details/certifications/" target="_blank" style="text-decoration:none; cursor:pointer; transition: border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent2)'" onmouseout="this.style.borderColor=''">
+      <div class="cert-dot blue"></div>
+      <div>
+        <div class="cert-name">Cloud &amp; DevOps</div>
+        <div class="cert-issuer">EPAM Systems · View ↗</div>
+      </div>
+    </a>
+    <a class="cert-item" href="https://www.linkedin.com/in/saumya-sah/details/certifications/" target="_blank" style="text-decoration:none; cursor:pointer; transition: border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor=''">
+      <div class="cert-dot"></div>
+      <div>
+        <div class="cert-name">ServiceNow Certified System Administrator</div>
+        <div class="cert-issuer">ServiceNow · View ↗</div>
+      </div>
+    </a>
+    <a class="cert-item" href="https://www.linkedin.com/in/saumya-sah/details/certifications/" target="_blank" style="text-decoration:none; cursor:pointer; transition: border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent3)'" onmouseout="this.style.borderColor=''">
+      <div class="cert-dot amber"></div>
+      <div>
+        <div class="cert-name">ServiceNow Certified Application Developer</div>
+        <div class="cert-issuer">ServiceNow · View ↗</div>
+      </div>
+    </a>
+    <div class="cert-item" style="border: 1px dashed rgba(200,240,118,0.3); background: rgba(200,240,118,0.03);">
+      <div class="cert-dot" style="background: transparent; border: 1px dashed var(--accent);"></div>
+      <div>
+        <div class="cert-name" style="color: var(--muted);">CKA — In Progress</div>
+        <div class="cert-issuer">Certified Kubernetes Administrator · CNCF</div>
+      </div>
+    </div>
+    <div class="cert-item" style="border: 1px dashed rgba(118,200,240,0.3); background: rgba(118,200,240,0.03);">
+      <div class="cert-dot" style="background: transparent; border: 1px dashed var(--accent2);"></div>
+      <div>
+        <div class="cert-name" style="color: var(--muted);">AWS SAA — In Progress</div>
+        <div class="cert-issuer">Solutions Architect Associate · Amazon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINDSET -->
+<section style="border-top: 1px solid var(--border); padding: 80px 48px;">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Mindset</h2>
+  </div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;">
+    <div>
+      <p style="font-family: var(--serif); font-size: clamp(18px, 2.2vw, 24px); font-weight: 300; color: var(--text); line-height: 1.5; letter-spacing: -0.02em; margin-bottom: 24px;">
+        Infrastructure isn't a cost centre.<br><em style="font-style:italic; color: var(--accent);">It's a product.</em>
+      </p>
+      <p style="font-size: 13px; color: var(--muted); line-height: 1.85; margin-bottom: 16px;">
+        I believe the best infrastructure is invisible — it just works. Engineers ship without friction, systems recover without panic, and nobody wakes up to a pager at 3am because someone forgot to set resource limits.
+      </p>
+      <p style="font-size: 13px; color: var(--muted); line-height: 1.85;">
+        That's the standard I hold myself to. Not "it works on my machine" — but production-grade, day-two-ready, and something the next engineer can actually understand.
+      </p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 20px 22px; border-left: 2px solid var(--accent);">
+        <div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px;">Security-first thinking</div>
+        <div style="font-size: 12px; color: var(--muted); line-height: 1.6;">Security isn't a phase at the end of a sprint. It's a constraint baked into every architectural decision — from IAM policies to secrets rotation to zero-standing-privileges by default.</div>
+      </div>
+      <div style="background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 20px 22px; border-left: 2px solid var(--accent2);">
+        <div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent2); margin-bottom: 8px;">Automate the toil, own the platform</div>
+        <div style="font-size: 12px; color: var(--muted); line-height: 1.6;">If an engineer is doing something manually more than twice, that's a bug in the platform. I write code to eliminate repetitive work — provisioning, onboarding, deployments — so teams can focus on things that actually move the business.</div>
+      </div>
+      <div style="background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 20px 22px; border-left: 2px solid var(--accent3);">
+        <div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent3); margin-bottom: 8px;">Obsess over observability</div>
+        <div style="font-size: 12px; color: var(--muted); line-height: 1.6;">You can't fix what you can't see. I instrument everything — metrics, logs, traces — not because it's best practice, but because it's the only way to understand a distributed system under real load. Dashboards should answer questions before the on-call engineer thinks to ask them.</div>
+      </div>
+      <div style="background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 20px 22px; border-left: 2px solid var(--border2);">
+        <div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px;">Reliability is a feature</div>
+        <div style="font-size: 12px; color: var(--muted); line-height: 1.6;">99.9% uptime isn't a metric — it's a promise to users. I design for failure from day one: multi-AZ architectures, graceful degradation, runbooks written before incidents happen. The goal is boring deployments and uneventful on-calls.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION + PUBLICATION -->
+<section style="border-top: 1px solid var(--border); padding: 64px 48px;">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Education & Research</h2>
+  </div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+    <div style="background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 28px 24px;">
+      <div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px;">Education</div>
+      <div style="font-family: var(--serif); font-size: 20px; font-weight: 300; color: var(--text); margin-bottom: 4px;">SRM University</div>
+      <div style="font-size: 13px; color: var(--muted); margin-bottom: 8px;">B.Tech, Computer Science Engineering</div>
+      <div style="font-size: 12px; color: var(--muted);">Specialisation in Internet of Things · 2020–2024</div>
+    </div>
+    <div style="background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 28px 24px;">
+      <div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent3); margin-bottom: 12px;">Publication</div>
+      <div style="font-family: var(--serif); font-size: 18px; font-weight: 300; color: var(--text); margin-bottom: 8px; line-height: 1.3;">RFID-Infused IoT Shopping System</div>
+      <div style="font-size: 12px; color: var(--muted); line-height: 1.6;">Research paper on integrating RFID technology with IoT architecture for intelligent retail environments.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-header" style="margin-bottom: 24px;">
+        <span class="section-num">07</span>
+        <h2 class="section-title">Let's talk.</h2>
+      </div>
+      <p class="contact-tagline">Open to <em>DevOps, Cloud,<br>Platform & SRE</em> roles.</p>
+      <p class="contact-sub">Looking for environments where infrastructure is treated as a product, not an afterthought. Currently open to roles in Pune, Mumbai, Bengaluru, Hyderabad — or remote.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:saumyasah32@gmail.com" class="contact-link">
+        <span class="contact-link-icon">✉</span>
+        <div>
+          <div class="contact-link-label">Email</div>
+          <div class="contact-link-value">saumyasah32@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/saumya-sah" target="_blank" class="contact-link">
+        <span class="contact-link-icon">in</span>
+        <div>
+          <div class="contact-link-label">LinkedIn</div>
+          <div class="contact-link-value">linkedin.com/in/saumya-sah</div>
+        </div>
+      </a>
+      <a href="https://github.com/saumyasah" target="_blank" class="contact-link">
+        <span class="contact-link-icon">⌥</span>
+        <div>
+          <div class="contact-link-label">GitHub</div>
+          <div class="contact-link-value">github.com/saumyasah</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2025 Saumya Sah. Mumbai, India.</div>
+  <div class="footer-built">Built with <span>precision</span>.</div>
+</footer>
+
+<script>
+const projects = [
+  {
+    num: "Project 01",
+    title: "Kubernetes Guard — Policy Enforcement & Security",
+    desc: `Built a <strong>policy-as-code security framework</strong> for Kubernetes on AWS EKS using Open Policy Agent (OPA) Gatekeeper. The system enforces best practices and automatically blocks misconfigurations — privileged containers, root access, missing resource limits — before they ever reach production.<br><br>Integrated a <strong>GitHub Actions CI/CD pipeline</strong> to validate Kubernetes manifests at the pull-request stage, catching policy violations early (shift-left security) rather than after deployment. Deployed <strong>Prometheus and Grafana</strong> for real-time cluster health monitoring and policy compliance tracking. Used Helm and Docker to standardise deployment and container management across environments.`,
+    tags: ["Kubernetes","AWS EKS","OPA Gatekeeper","GitHub Actions","CI/CD","Prometheus","Grafana","Helm","Docker"],
+    outcome: "✦ Enhanced cluster security, ensured compliance, and fully automated policy enforcement across the Kubernetes deployment lifecycle.",
+    github: null
+  },
+  {
+    num: "Project 02",
+    title: "FastAPI CI/CD Deployment on Azure AKS",
+    desc: `Engineered a <strong>secure, end-to-end CI/CD pipeline</strong> for a FastAPI application running on Azure Kubernetes Service (AKS). Containerised the app with Docker and wired up a GitHub Actions pipeline covering linting, automated testing, image build, and multi-stage deployment.<br><br>Integrated <strong>Trivy</strong> for security scanning — the pipeline automatically blocks any image with HIGH or CRITICAL CVEs from reaching AKS. Images are stored in <strong>Azure Container Registry (ACR)</strong> and deployed to AKS via Helm charts, ensuring consistent, version-controlled releases that follow DevSecOps best practices.`,
+    tags: ["FastAPI","Docker","GitHub Actions","Azure AKS","Azure ACR","Helm","Kubernetes","Trivy"],
+    outcome: "✦ Delivered a secure, scalable, and fully automated cloud-native deployment pipeline — zero manual steps from code push to live production.",
+    github: "https://github.com/saumyasah/Task-2"
+  },
+  {
+    num: "Project 03",
+    title: "Real-Time Fraud Detection System (AWS)",
+    desc: `Designed and built a <strong>real-time fraud detection pipeline</strong> on AWS to identify suspicious transactions with sub-second latency. <strong>Amazon Kinesis</strong> handles high-volume streaming of transaction data, while <strong>AWS Lambda</strong> processes each event in real-time, applying machine learning–based fraud scoring on the fly.<br><br>Transaction data and fraud scores flow into a scalable data lake built on <strong>Amazon S3 and Redshift</strong>, enabling historical trend analysis, reporting dashboards, and continuous model improvement. The system enables faster identification of suspicious patterns and supports data-driven risk decisions at scale.`,
+    tags: ["AWS Kinesis","AWS Lambda","Amazon S3","Amazon Redshift","Python","SQL","Machine Learning","Data Engineering"],
+    outcome: "✦ Built a cloud-native analytics platform that cuts fraud detection latency, reduces financial risk, and scales seamlessly with transaction volume.",
+    github: null
+  },
+  {
+    num: "Project 04",
+    title: "AKS Observability Stack with Terraform",
+    desc: `Implemented a <strong>complete observability stack</strong> on Azure Kubernetes Service using Terraform and Helm — covering every pillar: metrics, logs, and distributed traces. <strong>Prometheus and Grafana</strong> handle metrics collection and visualisation; <strong>Loki and Promtail</strong> aggregate centralised logs; <strong>Jaeger</strong> enables end-to-end distributed tracing across microservices.<br><br>All infrastructure is <strong>fully automated via Terraform</strong> with Kubernetes and Helm providers, making deployments reproducible and version-controlled. Configured persistent storage, optimised Prometheus retention policies, and resolved Grafana datasource conflicts to deliver a stable, production-grade monitoring environment.`,
+    tags: ["Terraform","Helm","Kubernetes","Azure AKS","Prometheus","Grafana","Loki","Jaeger"],
+    outcome: "✦ Delivered a robust, single-pane-of-glass observability solution — real-time visibility into performance, failures, and service dependencies.",
+    github: "https://github.com/saumyasah/Task3"
+  },
+  {
+    num: "Project 05",
+    title: "Kubernetes Microservices Deployment (AKS + Terraform)",
+    desc: `Provisioned a <strong>production-ready Azure Kubernetes Service cluster</strong> entirely through Terraform, eliminating manual setup and making every infrastructure decision version-controlled and repeatable. Applied Infrastructure as Code principles throughout — from cluster configuration and networking to service exposure and resource quotas.<br><br>Deployed containerised microservices to AKS and managed all Kubernetes resources using <strong>Terraform with Kubernetes and Helm providers</strong>, ensuring a single source of truth for both infrastructure and application configuration. The result is a consistent, self-documenting platform that any engineer can spin up or tear down in minutes.`,
+    tags: ["Terraform","Kubernetes","Helm","Azure AKS"],
+    outcome: "✦ A fully automated, zero-manual-step Kubernetes environment — infrastructure and microservices deployed, configured, and managed as code.",
+    github: "https://github.com/saumyasah/Task4"
+  }
+];
+
+function openModal(i) {
+  const p = projects[i];
+  document.getElementById('mNum').textContent = p.num;
+  document.getElementById('mTitle').textContent = p.title;
+  document.getElementById('mDesc').innerHTML = p.desc;
+  document.getElementById('mTags').innerHTML = p.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+  document.getElementById('mOutcome').textContent = p.outcome;
+  const actions = document.getElementById('mActions');
+  actions.innerHTML = p.github
+    ? `<a href="${p.github}" target="_blank" class="btn-github">⌥ View on GitHub →</a>`
+    : `<span style="font-size:12px;color:var(--muted);padding:10px 0;">No public repository for this project.</span>`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModalBtn() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalBtn();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalBtn(); });
+</script>
+</body>
+</html>
