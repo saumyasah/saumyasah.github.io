@@ -566,13 +566,17 @@ footer {
 <nav>
   <a href="#" class="nav-logo">Saumya <em><span>Sah</span></em></a>
   <div class="nav-links">
+    <a href="#about">About</a>
     <a href="#stack">Stack</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
     <a href="#certifications">Certifications</a>
     <a href="#contact">Contact</a>
   </div>
-  <div class="nav-badge">Open to Work</div>
+  <div style="display:flex; align-items:center; gap:16px;">
+    <a href="https://drive.google.com/file/d/1bDEPS-kw-Mf41Naxa4VN3wE9ZUmN9SB7/view?usp=sharing" target="_blank" rel="noopener" style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color: var(--muted); text-decoration:none; border-bottom:1px solid var(--border2); padding-bottom:2px; transition: color 0.2s, border-color 0.2s;" onmouseover="this.style.color='var(--accent)'; this.style.borderColor='var(--accent)';" onmouseout="this.style.color='var(--muted)'; this.style.borderColor='var(--border2)';">Resume ↗</a>
+    <div class="nav-badge">Open to Work</div>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -589,6 +593,7 @@ footer {
     </p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary">Get in touch ↗</a>
+      <a href="https://drive.google.com/file/d/1bDEPS-kw-Mf41Naxa4VN3wE9ZUmN9SB7/view?usp=sharing" target="_blank" rel="noopener" class="btn-secondary">View Resume ↗</a>
       <a href="https://www.linkedin.com/in/saumya-sah" target="_blank" class="btn-secondary">LinkedIn ↗</a>
     </div>
   </div>
@@ -625,10 +630,34 @@ footer {
   </div>
 </section>
 
+<!-- ABOUT -->
+<section id="about" style="border-top: 1px solid var(--border); padding: 64px 48px;">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+  </div>
+  <div style="display:grid; grid-template-columns: 96px 1fr; gap: 40px; align-items:start;">
+    <div style="width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg, var(--accent), var(--accent2)); display:flex;align-items:center;justify-content:center; font-family:var(--serif); font-size:26px; color:#0a0a0a; font-weight:500; flex-shrink:0;">SS</div>
+    <div>
+      <p style="font-size:14px; color:var(--text); line-height:1.9; max-width:640px; margin-bottom:18px;">
+        I got into infrastructure the way most people don't plan to — by being the person who volunteered to fix the flaky deploy script nobody else wanted to touch. That curiosity turned into a career: standing up private clouds, wiring together observability stacks during 2 a.m. incidents, and finding real satisfaction in turning a three-day manual process into a fifteen-minute pipeline.
+      </p>
+      <p style="font-size:14px; color: var(--muted); line-height:1.9; max-width:640px;">
+        I'm currently based in Mumbai, working across private cloud, Kubernetes platforms, and cost engineering at Tata Communications — and spending evenings experimenting with whatever's next in GitOps and FinOps.
+      </p>
+      <div style="display:flex; gap:28px; margin-top:26px; flex-wrap:wrap;">
+        <div style="font-size:12px; color:var(--muted);"><span style="color:var(--accent);">◆</span>&nbsp; Based in Mumbai, India</div>
+        <div style="font-size:12px; color:var(--muted);"><span style="color:var(--accent2);">◆</span>&nbsp; Open to Pune · Bengaluru · Hyderabad · Remote</div>
+        <div style="font-size:12px; color:var(--muted);"><span style="color:var(--accent3);">◆</span>&nbsp; Currently exploring: FinOps + AI-assisted ops</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- STACK -->
 <section id="stack">
   <div class="section-header">
-    <span class="section-num">01</span>
+    <span class="section-num">02</span>
     <h2 class="section-title">Core Stack</h2>
   </div>
   <div class="stack-grid">
@@ -759,7 +788,7 @@ footer {
 <!-- EXPERIENCE -->
 <section id="experience">
   <div class="section-header">
-    <span class="section-num">02</span>
+    <span class="section-num">03</span>
     <h2 class="section-title">Experience</h2>
   </div>
   <div class="exp-list">
@@ -821,7 +850,7 @@ footer {
 <!-- PROJECTS -->
 <section id="projects">
   <div class="section-header">
-    <span class="section-num">03</span>
+    <span class="section-num">04</span>
     <h2 class="section-title">Projects</h2>
   </div>
   <div class="projects-grid">
@@ -895,12 +924,40 @@ footer {
       <div class="project-arrow">View project →</div>
     </div>
 
+    <div class="project-card" onclick="openModal(5)">
+      <div class="project-num">Project 06</div>
+      <div class="project-title">Cloud Cost Optimization & FinOps Automation</div>
+      <div class="project-oneliner">Real-time cost attribution across Kubecost and AWS Cost Explorer, automated rightsizing and spot scheduling, and an AI forecasting model that flags spend anomalies before the bill arrives.</div>
+      <div class="project-tags">
+        <span class="project-tag">Kubecost</span>
+        <span class="project-tag">AWS Cost Explorer</span>
+        <span class="project-tag">Karpenter</span>
+        <span class="project-tag">Prophet / AI</span>
+        <span class="project-tag">Grafana</span>
+      </div>
+      <div class="project-arrow">View project →</div>
+    </div>
+
+    <div class="project-card" onclick="openModal(6)">
+      <div class="project-num">Project 07</div>
+      <div class="project-title">GitOps Multi-Environment Deployment Platform</div>
+      <div class="project-oneliner">Single source-of-truth GitOps platform driving dev, staging, and prod via ArgoCD ApplicationSets and Kustomize — every deployment is a reviewed pull request.</div>
+      <div class="project-tags">
+        <span class="project-tag">ArgoCD</span>
+        <span class="project-tag">Kustomize</span>
+        <span class="project-tag">ApplicationSets</span>
+        <span class="project-tag">Kubernetes</span>
+        <span class="project-tag">GitHub Actions</span>
+      </div>
+      <div class="project-arrow">View project →</div>
+    </div>
+
   </div>
 </section>
 
 <section id="certifications">
   <div class="section-header">
-    <span class="section-num">04</span>
+    <span class="section-num">05</span>
     <h2 class="section-title">Certifications</h2>
   </div>
   <div class="certs-grid">
@@ -959,7 +1016,7 @@ footer {
 <!-- MINDSET -->
 <section style="border-top: 1px solid var(--border); padding: 80px 48px;">
   <div class="section-header">
-    <span class="section-num">05</span>
+    <span class="section-num">06</span>
     <h2 class="section-title">Mindset</h2>
   </div>
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;">
@@ -998,7 +1055,7 @@ footer {
 <!-- EDUCATION + PUBLICATION -->
 <section style="border-top: 1px solid var(--border); padding: 64px 48px;">
   <div class="section-header">
-    <span class="section-num">06</span>
+    <span class="section-num">07</span>
     <h2 class="section-title">Education & Research</h2>
   </div>
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
@@ -1021,7 +1078,7 @@ footer {
   <div class="contact-inner">
     <div>
       <div class="section-header" style="margin-bottom: 24px;">
-        <span class="section-num">07</span>
+        <span class="section-num">08</span>
         <h2 class="section-title">Let's talk.</h2>
       </div>
       <p class="contact-tagline">Open to <em>DevOps, Cloud,<br>Platform & SRE</em> roles.</p>
@@ -1099,6 +1156,22 @@ const projects = [
     tags: ["Terraform","Kubernetes","Helm","Azure AKS"],
     outcome: "✦ A fully automated, zero-manual-step Kubernetes environment — infrastructure and microservices deployed, configured, and managed as code.",
     github: "https://github.com/saumyasah/Task4"
+  },
+  {
+    num: "Project 06",
+    title: "Cloud Cost Optimization & FinOps Automation",
+    desc: `Built a <strong>FinOps pipeline</strong> unifying cost data from Kubecost (per-namespace Kubernetes spend) and AWS Cost Explorer (account-level billing) into a single team/service/environment cost attribution model — replacing end-of-month invoice surprises with real-time visibility.<br><br>Automated <strong>rightsizing recommendations</strong> via VerticalPodAutoscaler analysis and <strong>spot-instance scheduling</strong> for non-prod workloads using Karpenter, cutting monthly non-prod cloud spend by approximately 30%. Layered in an <strong>AI-based time-series forecasting model (Prophet)</strong> that predicts the next 30 days of spend and flags anomalies days before they hit the bill, with automated Slack alerting.`,
+    tags: ["Kubecost","AWS Cost Explorer","Kubernetes VPA","Karpenter","Prophet","Python","Grafana","Slack API"],
+    outcome: "✦ Cut non-prod cloud spend ~30% and replaced monthly invoice reviews with real-time, team-level cost visibility and early anomaly detection.",
+    github: "https://github.com/saumyasah/finops-automation"
+  },
+  {
+    num: "Project 07",
+    title: "GitOps-Driven Multi-Environment Deployment Platform",
+    desc: `Built a <strong>GitOps deployment platform</strong> using ArgoCD and Kustomize, managing dev, staging, and prod environments from a single source-of-truth repo — every deployment is a reviewed pull request, not a manual <code>kubectl apply</code>.<br><br>Automated environment promotion with <strong>PR-based approval gates</strong>, eliminating configuration drift (ArgoCD self-heal auto-corrects any out-of-band cluster change) and manual deployment errors. Implemented <strong>ArgoCD ApplicationSets</strong> to auto-discover environment overlays and generate Applications automatically, cutting new-environment setup time from hours to minutes.`,
+    tags: ["ArgoCD","Kustomize","ApplicationSets","Kubernetes","GitHub Actions","GitOps"],
+    outcome: "✦ Eliminated config drift and manual deployment errors, and cut new-environment setup from hours to minutes via auto-discovered ApplicationSets.",
+    github: "https://github.com/saumyasah/gitops-platform"
   }
 ];
 
